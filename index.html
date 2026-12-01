@@ -113,6 +113,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--org)}
   </nav>
   <div class="sf">
     <button class="pri" data-a="xl">Exportar a Excel</button>
+    <button data-a="ce">Cargar ejemplos</button>
     <button id="bk">Respaldo</button>
     <label><button onclick="this.nextElementSibling.click()">Restaurar</button><input id="rs" type="file" accept=".json" hidden></label>
   </div>
@@ -249,6 +250,12 @@ function hoyP(){
   const t=today(),O=S.o.filter(o=>o.fecha==t&&o.estado!='Entregado').sort((a,b)=>(a.hora||'99').localeCompare(b.hora||'99')),T=S.t.filter(x=>!x.hecho&&(x.fecha||'').slice(0,10)<=t);
   return `<section class="pn"><h2>Para hoy</h2>${O.map(o=>`<div class="li"><b>${esc(o.hora||'Sin hora')}</b> ${esc(cn(o.cid))} <span class="mut">${esc((S.c.find(c=>c.id==o.cid)||{}).municipio||'')}, ${o.unidades||0} un.</span></div>`).join('')}${T.map(x=>`<div class="li">${esc(x.texto)} <span class="mut">${esc(cn(x.cid))}${x.fecha<nowT()?', vencido':''}</span></div>`).join('')}${O.length+T.length?'':'<p class="mut">Nada pendiente para hoy.</p>'}</section>`;
 }
+function cargaEj(){
+  if(!confirm('Se cargarán los datos de ejemplo de la encuesta B2B. Tus datos reales se conservan. ¿Continuar?'))return;
+  const ids=S.c.filter(c=>c.ej).map(c=>c.id);
+  S.c=S.c.filter(c=>!c.ej);S.o=S.o.filter(o=>!o.ej&&!ids.includes(o.cid));S.t=S.t.filter(t=>!t.ej&&!ids.includes(t.cid));
+  seed();save();render();toast('Ejemplos cargados');
+}
 function quitaEj(){
   if(!confirm('Se borrarán solo los datos de ejemplo. Tus datos reales se conservan. ¿Continuar?'))return;
   const ids=S.c.filter(c=>c.ej).map(c=>c.id);
@@ -308,7 +315,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-v],[data-a]');if(!t)return;
   if(t.dataset.v){V=t.dataset.v;return render()}
   const id=t.dataset.id;
-  ({ec:()=>ec(id),nc:()=>ec(),et:()=>et(id),nt:()=>et(),eo:()=>eo(id),no:()=>eo(),xl,pr:()=>print(),gt:()=>{V='tasks';render()},nr:()=>er(),rd:()=>er(id),wa:()=>wa(id),np:()=>eo(undefined,id),dp:()=>{RD=addD(RD,-1);render()},dn:()=>{RD=addD(RD,1);render()},hy:()=>{RD=today();render()},qe:quitaEj,
+  ({ec:()=>ec(id),nc:()=>ec(),et:()=>et(id),nt:()=>et(),eo:()=>eo(id),no:()=>eo(),xl,pr:()=>print(),gt:()=>{V='tasks';render()},nr:()=>er(),rd:()=>er(id),wa:()=>wa(id),np:()=>eo(undefined,id),dp:()=>{RD=addD(RD,-1);render()},dn:()=>{RD=addD(RD,1);render()},hy:()=>{RD=today();render()},qe:quitaEj,ce:cargaEj,
     tg:()=>{const x=S.t.find(k=>k.id==id);x.hecho=!x.hecho;save();render()},
     od:()=>{const x=S.o.find(k=>k.id==id);x.estado=x.estado=='Entregado'?'Pendiente':'Entregado';save();render()}})[t.dataset.a]();
 });
@@ -364,7 +371,7 @@ $('#bk').onclick=()=>dl(new Blob([JSON.stringify(S,null,1)],{type:'application/j
 $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;
   f.text().then(t=>{try{const d=JSON.parse(t);if(!d.c||!d.t||!d.o)throw 0;if(confirm('Esto reemplaza todos los datos actuales. ¿Continuar?')){S=d;if(S.p==null)S.p=.25;ini();save();render()}}catch(_){alert('El archivo no es un respaldo válido de este CRM.')}});e.target.value=''};
 
-if(FIRST){seed();save()}else if(S.seeded==1){S.o=S.o.filter(o=>!o.ej);seedO();S.seeded=2;save()} // renueva los pedidos de ejemplo
+if(FIRST||!S.seeded){seed();save()}else if(S.seeded==1){S.o=S.o.filter(o=>!o.ej);seedO();S.seeded=2;save()} // renueva los pedidos de ejemplo
 render();setInterval(bd,60000);
 </script>
 </body>
