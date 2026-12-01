@@ -21,3 +21,11 @@ Los datos se guardan en el `localStorage` del navegador, así que solo existen e
 ## Publicar con GitHub Pages
 
 En el repositorio ve a **Settings → Pages**, elige la rama `main` y la carpeta `/ (root)`. Así el CRM queda disponible en https://menairra-ship-it.github.io/menairra-crm-del-cheff/.
+
+## Seguridad
+
+- **Política de seguridad de contenido (CSP):** la página no puede cargar scripts de otros sitios ni enviar datos a internet. Lo único que sale es el mensaje de WhatsApp que tú decides enviar.
+- **Protección contra código malicioso (XSS):** todo lo que se muestra se escapa, y los datos que vienen del navegador o de un respaldo se limpian antes de usarse.
+- **Restaurar respaldos:** se revisa la estructura del archivo y su tamaño, que no puede pasar de 10 MB.
+- **Antisecuestro de clics:** la página no se deja meter dentro de otro sitio.
+- **Datos privados:** los datos nunca se suben a GitHub; viven solo en el navegador de cada dispositivo. No subas tus archivos de respaldo (`.json`) al repositorio.
