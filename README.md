@@ -29,7 +29,3 @@ En el repositorio ve a **Settings → Pages**, elige la rama `main` y la carpeta
 - **Restaurar respaldos:** se revisa la estructura del archivo y su tamaño, que no puede pasar de 10 MB.
 - **Antisecuestro de clics:** la página no se deja meter dentro de otro sitio.
 - **Datos privados:** los datos nunca se suben a GitHub; viven solo en el navegador de cada dispositivo. No subas tus archivos de respaldo (`.json`) al repositorio.
-
-## Control de ventas y gastos (otra tienda)
-
-La carpeta [`control-ventas/`](control-ventas/) tiene un control de ventas y gastos independiente de este CRM, para otra tienda. Tiene sus propios datos y su propio respaldo. Con GitHub Pages queda en https://menairra-ship-it.github.io/menairra-crm-del-cheff/control-ventas/.
